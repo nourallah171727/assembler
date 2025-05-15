@@ -1,27 +1,104 @@
 #include <stdio.h>
+#include<getopt.h>
+#include<stdbool.h>
+#include<stdlib.h>
 
 #include "assembler.h"
 
 int main(int argc, char** argv) {
-    // TODO: Parse command line argument to get input file name
-    // TODO: Parse command line option "-o" to get output file name
-
-    // TODO: Read input from input file
-    char* input = NULL;
-
+    //variables
+    char* outputPath="a.out";
+    int opt;
+    int toReturn;
+    FILE* inputFile=NULL;
+    char* input=NULL;
+    instruction_t* output=NULL;
+    FILE* outputFile=NULL;
+    //option structure for option variables
+    static struct option longOptions[] = {
+        {"output", required_argument, 0, 'o'},
+        {"help", no_argument,0, 'h'},
+        {NULL, 0, NULL, 0}
+    };
+    // parsing the option
+    //standard value
+    
+    while((opt=getopt_long(argc,argv,"ho:",longOptions,NULL))!=-1){
+        switch(opt){
+            case 'o':{
+                outputPath=optarg;
+                break;
+            }
+            case 'h':{
+                printf("pass an argument to o/output , which is the path to the output file ");
+                break;
+            }
+            default: return 1;
+        }
+    }
+    //check if no arguments are given
+    if(optind==argc){
+        return 1;
+    }
+    
+    //file for input
+    inputFile=fopen(argv[optind],"r");
+    if(inputFile==NULL){
+        toReturn=1;
+        goto cleanup;
+    }
+    //input file in a char pointer
+    // first computing size of file
+    fseek(inputFile, 0, SEEK_END); 
+    long inputSize = ftell(inputFile); 
+    fseek(inputFile, 0, SEEK_SET);
+    input=malloc(inputSize+1);
+    if(input==NULL){
+        toReturn=1;
+        goto cleanup;
+    }
+    //copy from file to buffer
+    size_t read = fread(input, 1, inputSize, inputFile);
+    if (read != inputSize) {
+        toReturn=1;
+        goto cleanup;
+    }
+    input[read]='\0';
+    //compute size of output using null as a parameter for output
     size_t output_size = assemble(input, NULL);
     if (output_size == 0) {
         fprintf(stderr, "Failed to assemble the input.\n");
-        return 1;
+        toReturn=1;
+        goto cleanup;
     }
-
-    // TODO: Allocate memory for the output buffer
-    instruction_t* output = NULL;
-
+    
+    //allocate buffer for output
+    output = malloc(output_size);
+    if(output==NULL){
+        toReturn=1;
+        goto cleanup;
+    }
+    //call assembler again with given input and output buffers
     assemble(input, output);
+    
 
-    // TODO: Write the output to the output file
-
-
-    return 0;
-}
+    //writing the content of output buffer into the output file
+    outputFile=fopen(outputPath,"w");
+    if(outputFile==NULL){
+        toReturn=1;
+        goto cleanup;
+    }
+    size_t written = fwrite(output, 1, output_size, outputFile);
+    if (written != output_size) {
+        toReturn=1;
+        goto cleanup;
+    }    
+    toReturn=0;
+    //closing ressources and return
+    cleanup:
+    if (inputFile) fclose(inputFile);
+    if (outputFile) fclose(outputFile);
+    free(input);
+    free(output);
+    return toReturn;
+    }    
