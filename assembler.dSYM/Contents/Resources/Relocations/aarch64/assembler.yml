@@ -2,15 +2,15 @@
 triple:          'arm64-apple-darwin'
 binary-path:     assembler
 relocations:
-  - { offsetInCU: 0x26, offset: 0x26, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002FD8, symSize: 0xD4 }
-  - { offsetInCU: 0x41, offset: 0x41, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0xD4, symBinAddr: 0x1000030AC, symSize: 0x3D4 }
-  - { offsetInCU: 0x66, offset: 0x66, size: 0x8, addend: 0x0, symName: _main.longOptions, symObjAddr: 0x528, symBinAddr: 0x100008000, symSize: 0x0 }
-  - { offsetInCU: 0x1B4, offset: 0x1B4, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002FD8, symSize: 0xD4 }
-  - { offsetInCU: 0x26, offset: 0x469, size: 0x8, addend: 0x0, symName: _parse_register, symObjAddr: 0x0, symBinAddr: 0x100003480, symSize: 0x8C }
-  - { offsetInCU: 0x53, offset: 0x496, size: 0x8, addend: 0x0, symName: _parse_register, symObjAddr: 0x0, symBinAddr: 0x100003480, symSize: 0x8C }
-  - { offsetInCU: 0x97, offset: 0x4DA, size: 0x8, addend: 0x0, symName: _parse_immediate, symObjAddr: 0x8C, symBinAddr: 0x10000350C, symSize: 0x130 }
-  - { offsetInCU: 0xF7, offset: 0x53A, size: 0x8, addend: 0x0, symName: _remove_comments, symObjAddr: 0x1BC, symBinAddr: 0x10000363C, symSize: 0x140 }
-  - { offsetInCU: 0x165, offset: 0x5A8, size: 0x8, addend: 0x0, symName: _split_next_line, symObjAddr: 0x2FC, symBinAddr: 0x10000377C, symSize: 0x31C }
-  - { offsetInCU: 0x21A, offset: 0x65D, size: 0x8, addend: 0x0, symName: _assemble_single_instruction, symObjAddr: 0x618, symBinAddr: 0x100003A98, symSize: 0x228 }
-  - { offsetInCU: 0x2F8, offset: 0x73B, size: 0x8, addend: 0x0, symName: _assemble, symObjAddr: 0x840, symBinAddr: 0x100003CC0, symSize: 0x174 }
+  - { offsetInCU: 0x26, offset: 0x26, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002F60, symSize: 0xD4 }
+  - { offsetInCU: 0x41, offset: 0x41, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0xD4, symBinAddr: 0x100003034, symSize: 0x3FC }
+  - { offsetInCU: 0x66, offset: 0x66, size: 0x8, addend: 0x0, symName: _main.longOptions, symObjAddr: 0x570, symBinAddr: 0x100008000, symSize: 0x0 }
+  - { offsetInCU: 0x1B4, offset: 0x1B4, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002F60, symSize: 0xD4 }
+  - { offsetInCU: 0x26, offset: 0x469, size: 0x8, addend: 0x0, symName: _parse_register, symObjAddr: 0x0, symBinAddr: 0x100003430, symSize: 0xA4 }
+  - { offsetInCU: 0x53, offset: 0x496, size: 0x8, addend: 0x0, symName: _parse_register, symObjAddr: 0x0, symBinAddr: 0x100003430, symSize: 0xA4 }
+  - { offsetInCU: 0x97, offset: 0x4DA, size: 0x8, addend: 0x0, symName: _parse_immediate, symObjAddr: 0xA4, symBinAddr: 0x1000034D4, symSize: 0x148 }
+  - { offsetInCU: 0xF7, offset: 0x53A, size: 0x8, addend: 0x0, symName: _remove_comments, symObjAddr: 0x1EC, symBinAddr: 0x10000361C, symSize: 0x140 }
+  - { offsetInCU: 0x165, offset: 0x5A8, size: 0x8, addend: 0x0, symName: _split_next_line, symObjAddr: 0x32C, symBinAddr: 0x10000375C, symSize: 0x31C }
+  - { offsetInCU: 0x21A, offset: 0x65D, size: 0x8, addend: 0x0, symName: _assemble_single_instruction, symObjAddr: 0x648, symBinAddr: 0x100003A78, symSize: 0x228 }
+  - { offsetInCU: 0x2F8, offset: 0x73B, size: 0x8, addend: 0x0, symName: _assemble, symObjAddr: 0x870, symBinAddr: 0x100003CA0, symSize: 0x174 }
 ...

@@ -140,7 +140,7 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
         }
         return 0b1100011 | (lower4bits)<<7|func<<12|reg1<<15|reg2<<20|upperBits<<25;
     }else{
-        return ;
+        return 0;
     }
 
     

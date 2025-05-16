@@ -35,12 +35,12 @@ int main(int argc, char** argv) {
     // parsing the option
     //standard value
     
-    while((opt=getopt_long(argc,argv,"ho:",longOptions,NULL))!=-1){
+    while((opt=getopt_long(argc,argv,"ho::",longOptions,NULL))!=-1){
         switch(opt){
             case 'o':{
-                
-                outputPath=optarg;
-                
+                if(optarg!=NULL){
+                    outputPath=optarg;
+                }
                 break;
             }
             case 'h':{
@@ -50,11 +50,10 @@ int main(int argc, char** argv) {
             default: exit(1);
         }
     }
-    //check if no arguments are given
-    if(optind==argc){
-        exit(1);
+    if (optind >= argc) {
+        fprintf(stderr, "Error: No input file provided.\n");
+        return 1;
     }
-    
     //file for input
     inputFile=fopen(argv[optind],"r");
     if(inputFile==NULL){
@@ -111,7 +110,7 @@ int main(int argc, char** argv) {
             goto cleanup;
         };
     }
-
+    
     toReturn=0;
     //closing ressources and return
     cleanup:
