@@ -1,12 +1,67 @@
 #include "assembler.h"
 #include <stdio.h>
 #include <string.h>
-
+#include <stdlib.h>
+#include <stdbool.h>
+uint32_t parse_register(char * r){
+    if(r[0]!='x'){
+        exit(1);
+    }
+    char* endpt;
+    long value=strtol(r+1,&endpt,10);
+    if(*endpt!='\0' ||value<0 || value >31){
+        exit(1);
+    }
+    return (uint32_t)value;
+}
+uint32_t parse_immediate(const char* imm,bool isUinstruction) {
+    char* endptr;
+    int base = 10;
+    if (strncmp(imm, "0x", 2) == 0) {
+        base = 16;
+        imm += 2;
+    } else if (strncmp(imm, "0b", 2) == 0) {
+        base = 2;
+        imm += 2;
+    }
+    long value = strtol(imm, &endptr, base);
+    if (*endptr != '\0' || value < 0 ) {
+        exit(1);
+    }
+    if(isUinstruction){
+        if(value>0xFFFFF){
+            exit(1);
+        }
+    }else{
+        if(value >0xFFF){
+            exit(1);
+        }
+    }
+    return (uint32_t)value;
+}
 char* remove_comments(const char* input) {
     // TODO: Copy the input code into a new buffer.
     // Then, remove comments by replacing '#' and all characters after it with spaces (' ').
+    size_t inputSize=strlen(input);
+    char* buf=malloc(inputSize);
+    int incomment=0;
+    if(buf==NULL){
+        exit(1);
+    }
+    for( size_t i=0 ; i<inputSize;i++){
+        if(input[i]=='#'){
+            incomment=1;
+        }else if(input[i]=='\n'){
+            incomment=0;
+        }
+        if(incomment){
+            buf[i]=' ';
+        }else{
+            buf[i]=input[i];
+        }
+    }
     
-    return NULL;
+    return buf;
 }
 
 char* split_next_line(const char* code, char* instruction, char* arg1, char* arg2, char* arg3) {
@@ -14,14 +69,80 @@ char* split_next_line(const char* code, char* instruction, char* arg1, char* arg
     // Copy the instruction and arguments into the provided buffers.
     // If an argument is not present, set it to an empty string ("\0").
     // Finally, return the pointer to the start of the next line in the code or NULL if there are no more lines.
-    return NULL;
+    int state=0;
+    int instCounter=0;
+    int arg1Counter=0;
+    int arg2Counter=0;
+    int arg3Counter=0;
+    int i;
+    for(i=0 ; code[i]!='\n' && code[i]!='\0';i++){
+        if(code[i]!=' ' && code[i]!='\t'){
+            if(code[i]==','){
+                if(state==0){
+                    state=1;
+                }else if(state==1){
+                    state=2;
+                }else if(state==2){
+                    state=3;
+                }
+                continue;
+            }
+            if(state==0){
+                instruction[instCounter]=code[i];
+                instCounter++;
+            }else if(state==1){
+                arg1[arg1Counter]=code[i];
+                arg1Counter++;
+            }else if(state==2){
+                arg2[arg2Counter]=code[i];
+                arg2Counter++;
+            }else if(state==3){
+                arg3[arg3Counter]=code[i];
+                arg3Counter++;
+            }
+        }
+        
+    }
+    instruction[instCounter]='\0';
+    arg1[arg1Counter]='\0';
+    arg2[arg2Counter]='\0';
+    arg3[arg3Counter]='\0';
+
+    if(code[i]=='\0'){
+        return NULL;
+    }
+    return code+(i+1);
 }
 
 instruction_t assemble_single_instruction(char* instruction, char* arg1, char* arg2, char* arg3) {
     // TODO: Translate a single instruction into its binary representation.
     // Parse the required registers and immediates and return 0 if parsing fails.
+    if(strcmp(instruction,"li")==0){
+            uint32_t reg=parse_register(arg1);
+            uint16_t imm=parse_immediate(arg2,true);
+            return 0b0100010|reg <<7|imm<<12;
+    }else if(strcmp(instruction,"beq")==0 || strcmp(instruction,"bne")==0 || strcmp(instruction,"blt")==0 || strcmp(instruction,"bgt")==0){
+        uint32_t reg1=parse_register(arg1);
+        uint32_t reg2=parse_register(arg2);
+        uint32_t imm=parse_immediate(arg3,false);
+        uint32_t lower4bits=((1U<<4)-1) & imm;
+        uint32_t upperBits=imm-lower4bits;
+        uint32_t func;
+        if(strcmp(instruction,"beq")==0){
+            func=1;
+        }else if(strcmp(instruction,"bne")==0){
+            func=2;
+        }else if(strcmp(instruction,"blt")==0){
+            func=3;
+        }else{
+            func=4;
+        }
+        return 0b1100011 | (lower4bits)<<7|func<<12|reg1<<15|reg2<<20|upperBits<<25;
+    }else{
+        return 0;
+    }
 
-    return 0;
+    
 }
 
 size_t assemble(const char* input, instruction_t* output) {
@@ -30,19 +151,26 @@ size_t assemble(const char* input, instruction_t* output) {
     // Alternatively, you can implement the `assemble` function from scratch without implementing the helper functions.
 
     char* code = remove_comments(input);
-
+    size_t size=0;
     // TODO: Allocate memory for the instruction and arguments.
-    char* instruction = NULL;
-    char* arg1 = NULL;
-    char* arg2 = NULL;
-    char* arg3 = NULL;
+    char* instruction = malloc(3);
+    char* arg1 = malloc(20);
+    char* arg2 = malloc(20);
+    char* arg3 = malloc(20);
+    if(instruction==NULL || arg1 == NULL || arg2 == NULL || arg3 == NULL){
+        exit(1);
+    }
 
     while(code = split_next_line(code, instruction, arg1, arg2, arg3)) {
         instruction_t instruction_binary = assemble_single_instruction(instruction, arg1, arg2, arg3);
         
         // TODO: If `output` is not NULL, store the instruction binary in the output array.
+        if(output!=NULL){
+            output[size]=instruction_binary;
+        }
         // Otherwise, just count the number of instructions.
+        size++;
     }
 
-    return 0;
+    return size;
 }

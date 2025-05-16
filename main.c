@@ -4,7 +4,19 @@
 #include<stdlib.h>
 
 #include "assembler.h"
-
+void to_binary(instruction_t instruction,char* buf){
+    for(int i=31 ; i>=0;i--){
+        if(instruction%2==0){
+            buf[i]='0';
+            instruction=instruction/2;
+        }else{
+            buf[i]='1';
+            instruction=(instruction-1)/2;
+        }
+    }
+    buf[32]='\n';
+    buf[33]='\0';
+}
 int main(int argc, char** argv) {
     //variables
     char* outputPath="a.out";
@@ -88,11 +100,16 @@ int main(int argc, char** argv) {
         toReturn=1;
         goto cleanup;
     }
-    size_t written = fwrite(output, 1, output_size, outputFile);
-    if (written != output_size) {
-        toReturn=1;
-        goto cleanup;
-    }    
+    //store binary respresentation into output file
+    char buf[34];
+    for(size_t i=0;i<output_size;i++){
+        to_binary(output[i],buf);
+        if(fputs(buf,outputFile)==EOF){
+            toReturn=1;
+            goto cleanup;
+        };
+    }
+
     toReturn=0;
     //closing ressources and return
     cleanup:
