@@ -116,8 +116,8 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
         uint32_t reg1=parse_register(arg1);
         uint32_t reg2=parse_register(arg2);
         uint32_t imm=parse_immediate(arg3,false);
-        uint32_t lower4bits=((1U<<4)-1) & imm;
-        uint32_t upperBits=imm-lower4bits;
+        uint32_t lower4bits=imm & 0b11111; 
+        uint32_t upperBits=(imm >> 5) & 0b1111111;
         uint32_t func;
         if(strcmp(instruction,"beq")==0){
             func=1;
