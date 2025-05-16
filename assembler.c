@@ -65,55 +65,45 @@ char* remove_comments(const char* input) {
     return buf;
 }
 
-char* split_next_line(const char* code, char* instruction, char* arg1, char* arg2, char* arg3) {
+
     // TODO: Split the first line of the given `code` string into the components of an ASM instruction: instruction, arg1, arg2, and arg3.
     // Copy the instruction and arguments into the provided buffers.
     // If an argument is not present, set it to an empty string ("\0").
     // Finally, return the pointer to the start of the next line in the code or NULL if there are no more lines.
-    int state=0;
-    int instCounter=0;
-    int arg1Counter=0;
-    int arg2Counter=0;
-    int arg3Counter=0;
-    int i;
-    for(i=0 ; code[i]!='\n' && code[i]!='\0';i++){
-        if(code[i]!=' ' && code[i]!='\t'){
-            if(code[i]==','){
-                if(state==0){
-                    state=1;
-                }else if(state==1){
-                    state=2;
-                }else if(state==2){
-                    state=3;
-                }
-                continue;
-            }
-            if(state==0){
-                instruction[instCounter]=code[i];
-                instCounter++;
-            }else if(state==1){
-                arg1[arg1Counter]=code[i];
-                arg1Counter++;
-            }else if(state==2){
-                arg2[arg2Counter]=code[i];
-                arg2Counter++;
-            }else if(state==3){
-                arg3[arg3Counter]=code[i];
-                arg3Counter++;
-            }
+    char* split_next_line(const char* code, char* instruction, char* arg1, char* arg2, char* arg3) {
+        char* arr[] = {instruction, arg1, arg2, arg3};
+        static char buffer[256];
+        strncpy(buffer, code, sizeof(buffer));
+        buffer[sizeof(buffer) - 1] = '\0'; 
+    
+       
+        char* newline = strchr(buffer, '\n');
+        if (newline != NULL) {
+            *newline = '\0';
         }
-        
+    
+        // Tokenize the line
+        char* token = strtok(buffer, " ,\t");
+        int i = 0;
+    
+        while (token != NULL && i < 4) {
+            strcpy(arr[i], token); 
+            i++;
+            token = strtok(NULL, " ,\t");
+        }
+        while (i < 4) {
+            arr[i][0] = '\0';
+            i++;
+        }
+    
+        if (newline != NULL && *(newline + 1) != '\0') {
+            return (char*)(code + (newline - buffer) + 1);
+        } else {
+            return NULL;
+        }
     }
-    instruction[instCounter]='\0';
-    arg1[arg1Counter]='\0';
-    arg2[arg2Counter]='\0';
-    arg3[arg3Counter]='\0';
 
-    if(code[i]=='\0'){
-        return NULL;
-    }
-    return code+(i+1);
-}
+
 
 instruction_t assemble_single_instruction(char* instruction, char* arg1, char* arg2, char* arg3) {
     // TODO: Translate a single instruction into its binary representation.
@@ -140,7 +130,8 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
         }
         return 0b1100011 | (lower4bits)<<7|func<<12|reg1<<15|reg2<<20|upperBits<<25;
     }else{
-        return 0;
+        fprintf(stderr, "Unknown instruction: %s\n", instruction);
+        exit(1);
     }
 
     
@@ -161,17 +152,18 @@ size_t assemble(const char* input, instruction_t* output) {
     if(instruction==NULL || arg1 == NULL || arg2 == NULL || arg3 == NULL){
         exit(1);
     }
-
-    while(code = split_next_line(code, instruction, arg1, arg2, arg3)) {
+    do{
+        code = split_next_line(code, instruction, arg1, arg2, arg3);
         instruction_t instruction_binary = assemble_single_instruction(instruction, arg1, arg2, arg3);
-        
         // TODO: If `output` is not NULL, store the instruction binary in the output array.
         if(output!=NULL){
             output[size]=instruction_binary;
         }
         // Otherwise, just count the number of instructions.
         size++;
-    }
+    }while(code!=NULL);
+    
+    
     free(instruction);
     free(arg1);
     free(arg2);
