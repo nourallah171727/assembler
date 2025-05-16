@@ -9,7 +9,7 @@ uint32_t parse_register(char * r){
     }
     char* endpt;
     long value=strtol(r+1,&endpt,10);
-    if(*endpt!='\0' ||value<0 || value >31){
+    if(value<0 || value >31){
         exit(1);
     }
     return (uint32_t)value;
@@ -25,7 +25,7 @@ uint32_t parse_immediate(const char* imm,bool isUinstruction) {
         imm += 2;
     }
     long value = strtol(imm, &endptr, base);
-    if (*endptr != '\0' || value < 0 ) {
+    if ( value < 0 ) {
         exit(1);
     }
     if(isUinstruction){
