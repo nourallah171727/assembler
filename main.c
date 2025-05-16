@@ -87,7 +87,7 @@ int main(int argc, char** argv) {
     }
     
     //allocate buffer for output
-    output = malloc(output_size);
+    output = malloc(output_size*4);
     if(output==NULL){
         toReturn=1;
         goto cleanup;

@@ -43,7 +43,7 @@ char* remove_comments(const char* input) {
     // TODO: Copy the input code into a new buffer.
     // Then, remove comments by replacing '#' and all characters after it with spaces (' ').
     size_t inputSize=strlen(input);
-    char* buf=malloc(inputSize);
+    char* buf=malloc(inputSize+1);
     int incomment=0;
     if(buf==NULL){
         exit(1);
@@ -60,6 +60,7 @@ char* remove_comments(const char* input) {
             buf[i]=input[i];
         }
     }
+    buf[inputSize]='\0';
     
     return buf;
 }
