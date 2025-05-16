@@ -1,3 +1,1 @@
-#ahhaha
-#blablabla ahahahaha
-#bibou
+ld x1, x0
