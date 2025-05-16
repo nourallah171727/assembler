@@ -158,7 +158,6 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
             return 0b0110011|(reg1<<7)|(funct<<12)|(reg2<<15)|(reg3<<20);
         }else if(strcmp(instruction,"ld")==0|| strcmp(instruction,"not")==0||strcmp(instruction,"inc")==0){
             uint32_t rd=parse_register(arg1);
-            printf("%d",rd);
             uint32_t rs1=parse_register(arg2);
             uint32_t funct=0;
             uint32_t opcode;
@@ -171,6 +170,13 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
                 opcode=0b0110011;
             }
             return opcode |(rd<<7)|(funct<<12)|(rs1<<15);
+        }else if(strcmp(instruction,"j")==0){
+            uint32_t rd=parse_register(arg1);
+            return 0b1100011|(rd<<7);
+        }else if(strcmp(instruction,"sd")==0){
+            uint32_t rs1=parse_register(arg1);
+            uint32_t rs2=parse_register(arg2);
+            return 0b0100011 | (1U<<12) |(rs1<<15) |(rs2<<20);
         }else{
             fprintf(stderr, "Unknown instruction: %s\n", instruction);
             exit(1);
