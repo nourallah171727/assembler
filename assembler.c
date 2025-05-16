@@ -109,7 +109,7 @@ char* split_next_line(const char* code, char* instruction, char* arg1, char* arg
     arg2[arg2Counter]='\0';
     arg3[arg3Counter]='\0';
 
-    if(code[i]=='\0' || code[i+1]=='\0'){
+    if(code[i]=='\0'){
         return NULL;
     }
     return code+(i+1);
