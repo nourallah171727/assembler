@@ -156,9 +156,23 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
                 funct=1;
             }
             return 0b0110011|(reg1<<7)|(funct<<12)|(reg2<<15)|(reg3<<20);
+        }else if(strcmp(instruction,"ld")==0|| strcmp(instruction,"not")==0||strcmp(instruction,"inc")==0){
+            uint32_t rd=parse_register(arg1);
+            uint32_t rs1=parse_register(arg2);
+            uint32_t funct=0;
+            uint32_t opcode;
+            if(instruction=="inc"){
+                funct=6;
+            }
+            if(instruction=="ld"){
+                opcode=0b0100011;
+            }else{
+                opcode=0b0110011;
+            }
+            return opcode |(rd<<7)|(funct<<12)|(rs1<<15);
         }else{
             fprintf(stderr, "Unknown instruction: %s\n", instruction);
-        exit(1);
+            exit(1);
         }
         
     }
