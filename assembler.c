@@ -176,7 +176,7 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
         }else if(strcmp(instruction,"sd")==0){
             uint32_t rs1=parse_register(arg1);
             uint32_t rs2=parse_register(arg2);
-            return 0b0100011 | (1U<<12) |(rs1<<15) |(rs2<<20);
+            return 0b0100011 | (1U<<12) |(rs2<<15) |(rs1<<20);
         }else{
             fprintf(stderr, "Unknown instruction: %s\n", instruction);
             exit(1);
