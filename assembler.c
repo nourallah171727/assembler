@@ -9,7 +9,7 @@ uint32_t parse_register(char * r){
     }
     char* endpt;
     long value=strtol(r+1,&endpt,10);
-    if(value<0 || value >31){
+    if(*endpt!='\0' ||value<0 || value >31){
         exit(1);
     }
     return (uint32_t)value;
@@ -25,7 +25,7 @@ uint32_t parse_immediate(const char* imm,bool isUinstruction) {
         imm += 2;
     }
     long value = strtol(imm, &endptr, base);
-    if ( value < 0 ) {
+    if (*endptr != '\0' || value < 0 ) {
         exit(1);
     }
     if(isUinstruction){
@@ -140,7 +140,7 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
         }
         return 0b1100011 | (lower4bits)<<7|func<<12|reg1<<15|reg2<<20|upperBits<<25;
     }else{
-        return 0;
+        return ;
     }
 
     
