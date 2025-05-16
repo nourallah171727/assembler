@@ -141,8 +141,26 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
         }
         return 0b1100011 | ((lower4bits)<<7)|(func<<12)|(reg1<<15)|(reg2<<20)|(upperBits<<25);
     }else{
-        fprintf(stderr, "Unknown instruction: %s\n", instruction);
+        if(strcmp(instruction,"add")==0||strcmp(instruction,"sub")==0||strcmp(instruction,"or")==0||strcmp(instruction,"and")==0){
+            uint32_t reg1=parse_register(arg1);
+            uint32_t reg2=parse_register(arg2);
+            uint32_t reg3=parse_register(arg3);
+            uint32_t funct;
+            if(strcmp(instruction,"add")==0){
+                funct=4;
+            }else if(strcmp(instruction,"sub")==0){
+                funct=5;
+            }else if(strcmp(instruction,"or")==0){
+                funct=2;
+            }else{
+                funct=1;
+            }
+            return 0b0110011|(reg1<<7)|(funct<<12)|(reg2<<15)|(reg3<<20);
+        }else{
+            fprintf(stderr, "Unknown instruction: %s\n", instruction);
         exit(1);
+        }
+        
     }
 
     
