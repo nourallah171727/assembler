@@ -81,20 +81,30 @@ char* remove_comments(const char* input) {
         if (newline != NULL) {
             *newline = '\0';
         }
-    
-        // Tokenize the line
-        char* token = strtok(buffer, " ,\t");
-        int i = 0;
-    
-        while (token != NULL && i < 4) {
-            strcpy(arr[i], token); 
-            i++;
-            token = strtok(NULL, " ,\t");
+        int j=0;
+        for(j=0;buffer[j]==' ' && buffer[j]!='\0';j++){
         }
-        while (i < 4) {
-            arr[i][0] = '\0';
-            i++;
+        if(buffer[j]=='\0'){
+            instruction[0]='\0';
+            arg1[0]='\0';
+            arg2[0]='\0';
+            arg3[0]='\0';
+        }else{
+            // Tokenize the line
+            char* token = strtok(buffer, " ,\t");
+            int i = 0;
+    
+            while (token != NULL && i < 4) {
+                strcpy(arr[i], token); 
+                i++;
+                token = strtok(NULL, " ,\t");
+            }
+            while (i < 4) {
+                arr[i][0] = '\0';
+                i++;
+            }
         }
+        
     
         if (newline != NULL && *(newline + 1) != '\0') {
             return (char*)(code + (newline - buffer) + 1);
@@ -108,6 +118,7 @@ char* remove_comments(const char* input) {
 instruction_t assemble_single_instruction(char* instruction, char* arg1, char* arg2, char* arg3) {
     // TODO: Translate a single instruction into its binary representation.
     // Parse the required registers and immediates and return 0 if parsing fails.
+    
     if(strcmp(instruction,"li")==0){
             uint32_t reg=parse_register(arg1);
             uint32_t imm=parse_immediate(arg2,true);
@@ -145,7 +156,7 @@ size_t assemble(const char* input, instruction_t* output) {
     char* code = remove_comments(input);
     size_t size=0;
     // TODO: Allocate memory for the instruction and arguments.
-    char* instruction = malloc(3);
+    char* instruction = malloc(20);
     char* arg1 = malloc(20);
     char* arg2 = malloc(20);
     char* arg3 = malloc(20);
@@ -153,8 +164,13 @@ size_t assemble(const char* input, instruction_t* output) {
         exit(1);
     }
     do{
+        
         code = split_next_line(code, instruction, arg1, arg2, arg3);
+        if(*instruction=='\0'){
+            continue;
+        }
         instruction_t instruction_binary = assemble_single_instruction(instruction, arg1, arg2, arg3);
+
         // TODO: If `output` is not NULL, store the instruction binary in the output array.
         if(output!=NULL){
             output[size]=instruction_binary;
