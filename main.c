@@ -28,29 +28,31 @@ int main(int argc, char** argv) {
     FILE* outputFile=NULL;
     //option structure for option variables
     static struct option longOptions[] = {
-        {"output", required_argument, 0, 'o'},
+        {"output", optional_argument, 0, 'o'},
         {"help", no_argument,0, 'h'},
         {NULL, 0, NULL, 0}
     };
     // parsing the option
     //standard value
     
-    while((opt=getopt_long(argc,argv,"ho:",longOptions,NULL))!=-1){
+    while((opt=getopt_long(argc,argv,"ho::",longOptions,NULL))!=-1){
         switch(opt){
             case 'o':{
+                if(optarg!=NULL){
                 outputPath=optarg;
+                }
                 break;
             }
             case 'h':{
                 printf("pass an argument to o/output , which is the path to the output file ");
-                break;
+                exit(0);
             }
-            default: return 1;
+            default: exit(1);
         }
     }
     //check if no arguments are given
     if(optind==argc){
-        return 1;
+        exit(1);
     }
     
     //file for input

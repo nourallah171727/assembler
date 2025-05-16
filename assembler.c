@@ -171,6 +171,11 @@ size_t assemble(const char* input, instruction_t* output) {
         // Otherwise, just count the number of instructions.
         size++;
     }
+    free(code);
+    free(instruction);
+    free(arg1);
+    free(arg2);
+    free(arg3);
 
     return size;
 }
