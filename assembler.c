@@ -165,7 +165,7 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
             if(strcmp(instruction,"inc")==0){
                 funct=6;
             }
-            if(strcmp(instruction,"ld")){
+            if(strcmp(instruction,"ld")==0){
                 opcode=0b0100011;
             }else{
                 opcode=0b0110011;

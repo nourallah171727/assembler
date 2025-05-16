@@ -8,7 +8,7 @@ relocations:
   - { offsetInCU: 0x1B4, offset: 0x1B4, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002C90, symSize: 0xD4 }
   - { offsetInCU: 0x26, offset: 0x469, size: 0x8, addend: 0x0, symName: _parse_register, symObjAddr: 0x0, symBinAddr: 0x100003160, symSize: 0xA4 }
   - { offsetInCU: 0x41, offset: 0x484, size: 0x8, addend: 0x0, symName: _split_next_line, symObjAddr: 0x32C, symBinAddr: 0x10000348C, symSize: 0x2C8 }
-  - { offsetInCU: 0x66, offset: 0x4A9, size: 0x8, addend: 0x0, symName: _split_next_line.buffer, symObjAddr: 0x2148, symBinAddr: 0x100008060, symSize: 0x0 }
+  - { offsetInCU: 0x66, offset: 0x4A9, size: 0x8, addend: 0x0, symName: _split_next_line.buffer, symObjAddr: 0x214D, symBinAddr: 0x100008060, symSize: 0x0 }
   - { offsetInCU: 0x132, offset: 0x575, size: 0x8, addend: 0x0, symName: _parse_register, symObjAddr: 0x0, symBinAddr: 0x100003160, symSize: 0xA4 }
   - { offsetInCU: 0x176, offset: 0x5B9, size: 0x8, addend: 0x0, symName: _parse_immediate, symObjAddr: 0xA4, symBinAddr: 0x100003204, symSize: 0x148 }
   - { offsetInCU: 0x1D6, offset: 0x619, size: 0x8, addend: 0x0, symName: _remove_comments, symObjAddr: 0x1EC, symBinAddr: 0x10000334C, symSize: 0x140 }
