@@ -110,8 +110,8 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
     // Parse the required registers and immediates and return 0 if parsing fails.
     if(strcmp(instruction,"li")==0){
             uint32_t reg=parse_register(arg1);
-            uint16_t imm=parse_immediate(arg2,true);
-            return 0b0100010|reg <<7|imm<<12;
+            uint32_t imm=parse_immediate(arg2,true);
+            return 0b0100010|(reg <<7)|(imm<<12);
     }else if(strcmp(instruction,"beq")==0 || strcmp(instruction,"bne")==0 || strcmp(instruction,"blt")==0 || strcmp(instruction,"bgt")==0){
         uint32_t reg1=parse_register(arg1);
         uint32_t reg2=parse_register(arg2);
@@ -128,7 +128,7 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
         }else{
             func=4;
         }
-        return 0b1100011 | (lower4bits)<<7|func<<12|reg1<<15|reg2<<20|upperBits<<25;
+        return 0b1100011 | ((lower4bits)<<7)|(func<<12)|(reg1<<15)|(reg2<<20)|(upperBits<<25);
     }else{
         fprintf(stderr, "Unknown instruction: %s\n", instruction);
         exit(1);
