@@ -124,10 +124,16 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
     // Parse the required registers and immediates and return 0 if parsing fails.
     
     if(strcmp(instruction,"li")==0){
-            uint32_t reg=parse_register(arg1);
-            uint32_t imm=parse_immediate(arg2,true);
-            return 0b0100010|(reg <<7)|(imm<<12);
+        if(*arg1=='\0'||*arg2=='\0'){
+            exit(1);
+        }
+        uint32_t reg=parse_register(arg1);
+        uint32_t imm=parse_immediate(arg2,true);
+        return 0b0100010|(reg <<7)|(imm<<12);
     }else if(strcmp(instruction,"beq")==0 || strcmp(instruction,"bne")==0 || strcmp(instruction,"blt")==0 || strcmp(instruction,"bgt")==0){
+        if(*arg1=='\0'||*arg2=='\0'||*arg3=='\0'){
+            exit(1);
+        }
         uint32_t reg1=parse_register(arg1);
         uint32_t reg2=parse_register(arg2);
         uint32_t imm=parse_immediate(arg3,false);
@@ -146,6 +152,9 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
         return 0b1100011 | ((lower4bits)<<7)|(func<<12)|(reg1<<15)|(reg2<<20)|(upperBits<<25);
     }else{
         if(strcmp(instruction,"add")==0||strcmp(instruction,"sub")==0||strcmp(instruction,"or")==0||strcmp(instruction,"and")==0){
+            if(*arg1=='\0'||*arg2=='\0'||*arg3=='\0'){
+                exit(1);
+            }
             uint32_t reg1=parse_register(arg1);
             uint32_t reg2=parse_register(arg2);
             uint32_t reg3=parse_register(arg3);
@@ -161,8 +170,12 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
             }
             return 0b0110011|(reg1<<7)|(funct<<12)|(reg2<<15)|(reg3<<20);
         }else if(strcmp(instruction,"ld")==0|| strcmp(instruction,"not")==0||strcmp(instruction,"inc")==0){
+            if(*arg1=='\0'||*arg2=='\0'){
+                exit(1);
+            }
             uint32_t rd=parse_register(arg1);
             uint32_t rs1=parse_register(arg2);
+            
             uint32_t funct=0;
             uint32_t opcode;
             if(strcmp(instruction,"inc")==0){
@@ -175,9 +188,15 @@ instruction_t assemble_single_instruction(char* instruction, char* arg1, char* a
             }
             return opcode |(rd<<7)|(funct<<12)|(rs1<<15);
         }else if(strcmp(instruction,"j")==0){
+            if(*arg1=='\0'){
+                exit(1);
+            }
             uint32_t rd=parse_register(arg1);
             return 0b1100011|(rd<<7);
         }else if(strcmp(instruction,"sd")==0){
+            if(*arg1=='\0'||*arg2=='\0'){
+                exit(1);
+            }
             uint32_t rs1=parse_register(arg1);
             uint32_t rs2=parse_register(arg2);
             return 0b0100011 | (1U<<12) |(rs2<<15) |(rs1<<20);
