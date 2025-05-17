@@ -48,7 +48,7 @@ int main(int argc, char** argv) {
             default: exit(1);
         }
     }
-    if (optind == argc) {
+    if (optind >= argc) {
         fprintf(stderr, "Error: No input file provided.\n");
         return 1;
     }
