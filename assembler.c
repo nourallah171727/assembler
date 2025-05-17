@@ -9,7 +9,7 @@ uint32_t parse_register(char * r){
     }
     char* endpt;
     long value=strtol(r+1,&endpt,10);
-    if(*endpt!='\0'){
+    if(*endpt!='\0' ||value<0 || value >31){
         exit(1);
     }
     return (uint32_t)value;
