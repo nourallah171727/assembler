@@ -99,6 +99,10 @@ char* remove_comments(const char* input) {
                 i++;
                 token = strtok(NULL, " ,\t");
             }
+            if(token!=NULL){
+                exit(1);
+            }
+            
             while (i < 4) {
                 arr[i][0] = '\0';
                 i++;
