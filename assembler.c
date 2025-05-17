@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 uint32_t parse_register(char * r){
-    if(r[0]!='x'){
+    if(r[0]!='x' || r[1]=='\0' ||(r[1]=='0' && r[2]!='\0')){
         exit(1);
     }
     char* endpt;
