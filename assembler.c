@@ -9,7 +9,9 @@ uint32_t parse_register(char * r){
     }
     char* endpt;
     long value=strtol(r+1,&endpt,10);
-    
+    if(*endpt!='\0'){
+        exit(1);
+    }
     return (uint32_t)value;
 }
 uint32_t parse_immediate(const char* imm,bool isUinstruction) {
