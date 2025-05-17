@@ -38,9 +38,9 @@ int main(int argc, char** argv) {
     while((opt=getopt_long(argc,argv,"ho:",longOptions,NULL))!=-1){
         switch(opt){
             case 'o':{
-                if(optarg!=NULL){
+                
                     outputPath=optarg;
-                }
+                
                 break;
             }
             case 'h':{

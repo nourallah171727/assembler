@@ -2,10 +2,10 @@
 triple:          'arm64-apple-darwin'
 binary-path:     assembler
 relocations:
-  - { offsetInCU: 0x26, offset: 0x26, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002A4C, symSize: 0xD4 }
-  - { offsetInCU: 0x41, offset: 0x41, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0xD4, symBinAddr: 0x100002B20, symSize: 0x3FC }
-  - { offsetInCU: 0x66, offset: 0x66, size: 0x8, addend: 0x0, symName: _main.longOptions, symObjAddr: 0x570, symBinAddr: 0x100008000, symSize: 0x0 }
-  - { offsetInCU: 0x1B4, offset: 0x1B4, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002A4C, symSize: 0xD4 }
+  - { offsetInCU: 0x26, offset: 0x26, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002A6C, symSize: 0xD4 }
+  - { offsetInCU: 0x41, offset: 0x41, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0xD4, symBinAddr: 0x100002B40, symSize: 0x3DC }
+  - { offsetInCU: 0x66, offset: 0x66, size: 0x8, addend: 0x0, symName: _main.longOptions, symObjAddr: 0x550, symBinAddr: 0x100008000, symSize: 0x0 }
+  - { offsetInCU: 0x1B4, offset: 0x1B4, size: 0x8, addend: 0x0, symName: _to_binary, symObjAddr: 0x0, symBinAddr: 0x100002A6C, symSize: 0xD4 }
   - { offsetInCU: 0x26, offset: 0x469, size: 0x8, addend: 0x0, symName: _parse_register, symObjAddr: 0x0, symBinAddr: 0x100002F1C, symSize: 0xEC }
   - { offsetInCU: 0x41, offset: 0x484, size: 0x8, addend: 0x0, symName: _split_next_line, symObjAddr: 0x374, symBinAddr: 0x100003290, symSize: 0x2E4 }
   - { offsetInCU: 0x66, offset: 0x4A9, size: 0x8, addend: 0x0, symName: _split_next_line.buffer, symObjAddr: 0x2563, symBinAddr: 0x100008060, symSize: 0x0 }
