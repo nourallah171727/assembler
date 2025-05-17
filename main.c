@@ -38,9 +38,7 @@ int main(int argc, char** argv) {
     while((opt=getopt_long(argc,argv,"ho:",longOptions,NULL))!=-1){
         switch(opt){
             case 'o':{
-                
                     outputPath=optarg;
-                
                 break;
             }
             case 'h':{
@@ -50,7 +48,7 @@ int main(int argc, char** argv) {
             default: exit(1);
         }
     }
-    if (optind >= argc) {
+    if (optind == argc) {
         fprintf(stderr, "Error: No input file provided.\n");
         return 1;
     }
