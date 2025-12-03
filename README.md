@@ -1,6 +1,6 @@
 # TinyAssembler
 
-TinyAssembler is a small teaching project that assembles a restricted subset of RV32I-style assembly into 32-bit machine code. It is based on a university assignment focused on safe C programming and clear command-line interaction rather than performance tuning.
+TinyAssembler is a small teaching project that assembles a restricted subset of RV32I-style assembly into 32-bit machine code. It is based on a university project focused on safe C programming and clear command-line interaction rather than performance tuning.
 
 ## Project scope
 - **Instruction format:** `NAME ARG1 [, ARG2] [, ARG3]` with support for registers `x0`–`x31` and non-negative immediates in binary (`0b`), hexadecimal (`0x`), or decimal.
