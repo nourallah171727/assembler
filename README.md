@@ -60,8 +60,8 @@ The input file is loaded, assembled twice (first pass to determine instruction c
 - `code.asm` – example input program.
 - `Makefile` – build targets for the assembler.
 
-## Assignment background
-This implementation follows the structure described in the accompanying university assignment, emphasizing:
+## Project background
+This implementation follows the structure described in the accompanying university project, emphasizing:
 - robust command-line parsing via `getopt_long`,
 - clear validation of inputs and files before use,
 - dynamic allocation of the output buffer based on a preliminary assembly pass,
