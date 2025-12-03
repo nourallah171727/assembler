@@ -108,10 +108,8 @@ char* remove_comments(const char* input) {
                 i++;
             }
         }
-        
-    
         if (newline != NULL && *(newline + 1) != '\0') {
-            return (char*)(code + (newline - buffer) + 1);
+            return (code + (newline - buffer) + 1);
         } else {
             return NULL;
         }
@@ -232,7 +230,6 @@ size_t assemble(const char* input, instruction_t* output) {
             continue;
         }
         instruction_t instruction_binary = assemble_single_instruction(instruction, arg1, arg2, arg3);
-
         // TODO: If `output` is not NULL, store the instruction binary in the output array.
         if(output!=NULL){
             output[size]=instruction_binary;
